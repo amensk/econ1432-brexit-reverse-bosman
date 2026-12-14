@@ -1,0 +1,24 @@
+columns available: from_team_id, from_comp 
+seller column used: from_comp 
+    from_comp     n fees_m_season
+       <char> <int>         <num>
+ 1:       GB1    36           260
+ 2:        L1    29           216
+ 3:       FR1    34           174
+ 4:       IT1    22           152
+ 5:       ES1    23           149
+ 6:       PO1    13            71
+ 7:       NL1     8            44
+ 8:       GB2     8            39
+ 9:       BE1     8            34
+10:      ITJ5     3            25
+11:      AR1N     3            10
+12:        C1     3             9
+13:       RU1     1             8
+14:       SC1     2             8
+15:       TR1     1             8
+share of EU fees paid to clubs outside the English leagues: 0.76
+premium 0.081 -> EUR 98 m per season (abroad only: 74)
+premium 0.129 -> EUR 152 m per season (abroad only: 116)
+premium 0.213 -> EUR 241 m per season (abroad only: 184)
+fee premium 95% CI: -0.21 to 0.37

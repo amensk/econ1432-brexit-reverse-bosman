@@ -1,0 +1,213 @@
+== (A1) Log market value at signing, England x post, holding record, age and position fixed
+                pq(t5[foreig.. pq(t5[group =.. pq(t5[group .. pq(t5[group ...1
+                   all foreign              EU         non-EU         domestic
+Dependent Var.:            lmv             lmv            lmv              lmv
+                                                                              
+eng_post        0.240* (0.093) 0.306** (0.102) -0.048 (0.139)   -0.042 (0.129)
+Fixed-Effects:  -------------- --------------- --------------   --------------
+to_team_id                 Yes             Yes            Yes              Yes
+season                     Yes             Yes            Yes              Yes
+main_position              Yes             Yes            Yes              Yes
+_______________ ______________ _______________ ______________   ______________
+S.E.: Clustered by: to_team_id  by: to_team_id by: to_team_id   by: to_team_id
+Observations             4,309           3,129          1,163            3,251
+
+                 pq(t5[foreig...1
+                foreign, no big-7
+Dependent Var.:               lmv
+                                 
+eng_post           0.241. (0.127)
+Fixed-Effects:     --------------
+to_team_id                    Yes
+season                        Yes
+main_position                 Yes
+_______________    ______________
+S.E.: Clustered    by: to_team_id
+Observations                3,987
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== (A2) What a euro buys: realised minutes share at the buying club, holding price fixed
+                wb(t5[foreign .. wb(t5[group ==.. wb(t5[group ==...1
+                     all foreign               EU             non-EU
+Dependent Var.:       post1_dest       post1_dest         post1_dest
+                                                                    
+eng_post         -0.040. (0.023)   -0.020 (0.027)    -0.110* (0.055)
+lmv             0.092*** (0.006) 0.099*** (0.007)   0.081*** (0.011)
+Fixed-Effects:  ---------------- ----------------   ----------------
+to_team_id                   Yes              Yes                Yes
+season                       Yes              Yes                Yes
+main_position                Yes              Yes                Yes
+_______________ ________________ ________________   ________________
+S.E.: Clustered   by: to_team_id   by: to_team_id     by: to_team_id
+Observations               4,689            3,400              1,272
+
+                wb(t5[group ==...2
+                          domestic
+Dependent Var.:         post1_dest
+                                  
+eng_post            -0.036 (0.053)
+lmv               0.097*** (0.006)
+Fixed-Effects:    ----------------
+to_team_id                     Yes
+season                         Yes
+main_position                  Yes
+_______________   ________________
+S.E.: Clustered     by: to_team_id
+Observations                 3,781
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== (A3) Back-of-envelope permit rent on EU signings to England, seasons 2021/22-2024/25
+premium 0.213 -> rent EUR 285 million per season (on 321 signings, total value EUR 1487 m per season)
+premium 0.195 -> rent EUR 263 million per season (on 321 signings, total value EUR 1487 m per season)
+premium 0.166 -> rent EUR 227 million per season (on 321 signings, total value EUR 1487 m per season)
+
+== (B) Routing of non-EU signings
+Non-EU signings: share direct from outside Europe / via a European feeder club / stepping stone (<=2 yrs from outside Europe)
+        league  post direct_outside euro_feeder stepping_stone     n
+        <char> <int>          <num>       <num>          <num> <int>
+1:     England     0          0.121       0.262          0.000   149
+2:     England     1          0.215       0.251          0.021   195
+3: Other big-5     0          0.145       0.292          0.016   836
+4: Other big-5     1          0.117       0.335          0.024   707
+                            feols(c(fro..1            feols(c(from_..2
+                direct from outside Europe via European non-big-5 club
+Dependent Var.:             from_noneurope            from_euro_feeder
+                                                                      
+eng_post                    0.116* (0.051)              -0.020 (0.081)
+Fixed-Effects:              --------------            ----------------
+to_team_id                             Yes                         Yes
+season                                 Yes                         Yes
+_______________             ______________            ________________
+S.E.: Clustered             by: to_team_id              by: to_team_id
+Observations                         1,873                       1,873
+
+                feols(c(fro..3
+                stepping stone
+Dependent Var.: stepping_stone
+                              
+eng_post         0.006 (0.012)
+Fixed-Effects:  --------------
+to_team_id                 Yes
+season                     Yes
+_______________ ______________
+S.E.: Clustered by: to_team_id
+Observations             1,873
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Two breaks: GBE (2021/22-2022/23) and ESC route (2023/24 on)
+           Estimate Std. Error    t value     Pr(>|t|)
+eng_gbe 0.005333875 0.05703776 0.09351482 0.9256202081
+eng_esc 0.203973791 0.06067124 3.36195175 0.0009835577
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+         Estimate Std. Error  t value    Pr(>|t|)
+eng_gbe 0.1346824 0.08387469 1.605757 0.110444670
+eng_esc 0.1933884 0.06387644 3.027538 0.002906169
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+Where the stepping stones were (England, post-2021):
+   from_comp     N
+      <char> <int>
+1:        C1     1
+2:        A1     1
+3:       PO1     1
+4:      UKR1     1
+5:      <NA>    NA
+6:      <NA>    NA
+7:      <NA>    NA
+8:      <NA>    NA
+
+== (C) Market-value panel (dcaribou valuations, last valuation per player-season)
+(C1) Big-5 player-season panel: value of each group in England after 2021 (player FE; domestic = base)
+                                     m_c1           m_c1b
+                                      all        under 25
+Dependent Var.:                      lval            lval
+                                                         
+eng_post x grp = domestic -0.238* (0.099)  -0.030 (0.179)
+eng_post x grp = eu       -0.197* (0.092) -0.251. (0.139)
+Fixed-Effects:            --------------- ---------------
+player_id                             Yes             Yes
+comp-season                           Yes             Yes
+grp-season                            Yes             Yes
+_________________________ _______________ _______________
+S.E.: Clustered             by: player_id   by: player_id
+Observations                       49,392          21,027
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Pre-2021 share of each league's outbound moves (within the 22-league sample) going to UK leagues:
+      comp  expo n_out
+    <char> <num> <int>
+ 1:    NL1 0.097   678
+ 2:    FR1 0.086  1335
+ 3:     L1 0.080  1210
+ 4:    ES1 0.076  1686
+ 5:    PO1 0.071  1081
+ 6:    BE1 0.070   746
+ 7:    DK1 0.069   102
+ 8:     C1 0.051   311
+ 9:     A1 0.047   343
+10:    IT1 0.043  2568
+11:     L2 0.041   581
+12:    PL1 0.039   434
+13:    KR1 0.033   392
+14:    GR1 0.029   580
+15:    FR2 0.028   636
+16:    TS1 0.019   576
+17:    TR1 0.019   683
+18:    ES2 0.017   837
+19:    IT2 0.011   936
+
+(C2) Feeder-league incidence: EU-passport players' values after 2021, by league exposure to UK demand
+                        m_c2       m_c2o
+                    all ages         25+
+Dependent Var.:         lval        lval
+                                        
+eu_post_expo    0.904 (1.65) 1.98 (2.14)
+Fixed-Effects:  ------------ -----------
+player_id                Yes         Yes
+comp-season              Yes         Yes
+eu_any-season            Yes         Yes
+_______________ ____________ ___________
+S.E.: Clustered     by: comp    by: comp
+Observations          90,056      47,481
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Interpretation: coefficient x 0.10 = change in log value for EU players in a league sending 10% of its moves to the UK.
+
+== (D) UK nationals signed by clubs in EU leagues, relative to EU-national foreign signings
+                             regime     est    se uk_pre uk_post
+                             <char>   <num> <num>  <int>   <int>
+1:                 Germany (no cap)  0.0684 0.395     26      29
+2: Spain/Italy/France (non-EU caps)  1.0089 0.214     40     107
+3:                  Turkey (not EU)  0.9745 0.463     10      30
+4:                 other EU leagues  0.8268 0.230     44     120
+5:       Netherlands (salary floor) -1.5647 0.616     38      12
+(Turkey was never in the single market for players: a placebo for the mirror.)
+
+== (E) Dual nationals: EU passport plus a non-European citizenship
+Shares of foreign signings: dual EU/non-European nationals
+Key: <league>
+        league     0     1
+        <char> <num> <num>
+1:     England 0.344 0.308
+2: Other big-5 0.251 0.261
+                feols(c(is_..1  feols(c(is_d..2
+                 dual national EU-only passport
+Dependent Var.:        is_dual          pure_eu
+                                               
+eng_post        -0.062 (0.040)  -0.080. (0.044)
+Fixed-Effects:  --------------  ---------------
+to_team_id                 Yes              Yes
+season                     Yes              Yes
+_______________ ______________  _______________
+S.E.: Clustered by: to_team_id   by: to_team_id
+Observations             5,984            5,984
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Price of an EU passport for non-Europeans: log value of duals vs pure non-EU, England x post (record held fixed)
+                    Estimate Std. Error   t value   Pr(>|t|)
+is_dual          -0.05211117 0.03650431 -1.427535 0.15546366
+is_dual:eng_post  0.21394544 0.09607297  2.226906 0.02741387

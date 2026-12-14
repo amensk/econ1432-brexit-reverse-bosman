@@ -1,0 +1,141 @@
+Foreign arrivals per club and the squad quota
+Key: <league, season>
+    league season quota foreign_per_club foreign_mv_m
+    <char>  <int> <num>            <num>        <int>
+ 1:   IND1   2014   8.0             13.4           37
+ 2:   IND1   2015  11.0             11.8           37
+ 3:   IND1   2017   8.0              9.4           31
+ 4:   IND1   2018   7.0              6.2           22
+ 5:   IND1   2019   7.0              5.5           20
+ 6:   IND1   2020   7.0              6.7           29
+ 7:   IND1   2021   6.0              5.1           17
+ 8:   IND1   2022   6.0              5.4           18
+ 9:   IND1   2023   6.0              5.6           22
+10:   IND1   2024   6.0              4.2           19
+11:   IND1   2025   6.0              4.0           10
+12:   IND1   2026   6.0              4.6           14
+13:    SA1   2014   4.0              5.3           56
+14:    SA1   2015   4.0              5.3           50
+15:    SA1   2016   4.0              5.2           43
+16:    SA1   2017   6.5              7.8           76
+17:    SA1   2018   8.0              8.6          232
+18:    SA1   2019   7.0              6.6          140
+19:    SA1   2020   7.0              4.2          147
+20:    SA1   2021   7.0              5.6          202
+21:    SA1   2022   8.0              5.2          153
+22:    SA1   2023   8.0              6.3         1039
+23:    SA1   2024  10.0              7.1          637
+24:    SA1   2025  10.0              7.6          634
+25:    SA1   2026  10.0              5.8          558
+    league season quota foreign_per_club foreign_mv_m
+    <char>  <int> <num>            <num>        <int>
+
+== Elasticity of foreign arrivals per club with respect to the quota (league FE; 2020/21 dropped)
+                                   e1                    e2
+                             arrivals        arrivals + PIF
+Dependent Var.: log(foreign_per_club) log(foreign_per_club)
+                                                           
+log(quota)            0.612** (0.177)       0.852** (0.244)
+pif                                         -0.324. (0.173)
+Fixed-Effects:  --------------------- ---------------------
+league                            Yes                   Yes
+_______________ _____________________ _____________________
+S.E. type       Heteroskedastic.-rob. Heteroskedastic.-rob.
+Observations                       23                    23
+
+                                       e3
+                value of foreign arrivals
+Dependent Var.:         log(foreign_mv_m)
+                                         
+log(quota)                1.69*** (0.241)
+pif                        1.13** (0.315)
+Fixed-Effects:          -----------------
+league                                Yes
+_______________         _________________
+S.E. type               Heteroskeda.-rob.
+Observations                           23
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Period means of foreign arrivals per club:
+   league                         era per_club quota
+   <char>                      <char>    <num> <num>
+1:   IND1      ISL 2014-15 (cap 8-11)     12.6  9.50
+2:   IND1       ISL 2017-20 (cap 7-8)      7.0  7.25
+3:   IND1         ISL 2021-26 (cap 6)      4.8  6.00
+4:    SA1         SPL 2014-16 (cap 4)      5.3  4.00
+5:    SA1     SPL 2017-22 (cap 6.5-8)      6.3  7.25
+6:    SA1 SPL 2023-26 (cap 8-10, PIF)      6.7  9.50
+
+WSL: foreign players by first WSL season and group (season = start year; 2020 = 2020-21)
+Key: <first>
+    first    eu irish noneu eu_share_of_foreign
+    <int> <int> <int> <int>               <num>
+ 1:  2014     7     1    14               0.333
+ 2:  2015    13     1     6               0.684
+ 3:  2016    12     5     4               0.750
+ 4:  2017    20     5     7               0.741
+ 5:  2018    15     3    13               0.536
+ 6:  2019    23     3     7               0.767
+ 7:  2020    25     2    21               0.543
+ 8:  2021    19     4    12               0.613
+ 9:  2022    27     2    18               0.600
+10:  2023    24     2    26               0.480
+11:  2024    41     4    23               0.641
+12:  2025    27     0    17               0.614
+
+EU share of new non-Irish foreign WSL players: 2014-19 vs 2021-25 (2020-21 excluded)
+     post eu_share     n
+   <lgcl>    <num> <int>
+1:   TRUE    0.590   234
+2:  FALSE    0.638   141
+Two-sample test of the difference:
+               Estimate Std. Error    t value     Pr(>|t|)
+(Intercept)  0.63829787 0.04057317 15.7320206 3.903608e-43
+post        -0.04855428 0.05182358 -0.9369149 3.494086e-01
+attr(,"vcov_type")
+[1] "Heteroskedasticity-robust"
+
+Within non-EU: the biggest sources, pre vs post
+          nation  post   pre
+          <char> <int> <int>
+1:         Japan    21     2
+2: United States    15    11
+3:     Australia    13     8
+4:        Canada    11     4
+5:        Brazil     5     0
+6:      Colombia     5     0
+7:      China PR     4     0
+8:       Jamaica     4     5
+
+Sportsperson (Tier 2) and International Sportsperson entry-clearance visas issued, all sports
+Key: <year>
+     year EU/EEA non-EU
+    <int>  <int>  <int>
+ 1:  2010      0    229
+ 2:  2011      0    232
+ 3:  2012      0    165
+ 4:  2013      0    135
+ 5:  2014      0    137
+ 6:  2015      0    125
+ 7:  2016      0    108
+ 8:  2017      0    130
+ 9:  2018      0    123
+10:  2019      0    103
+11:  2020      0     47
+12:  2021     27    170
+13:  2022    120   2071
+14:  2023    153   2045
+15:  2024    285   2127
+16:  2025    410   2201
+Top EU/EEA nationalities, International Sportsperson, 2022-2025:
+   nationality     n
+        <char> <int>
+1:      France   148
+2:       Spain   130
+3: Netherlands   116
+4:     Germany    75
+5:     Denmark    73
+6:      Sweden    69
+7:       Italy    66
+8:    Portugal    55

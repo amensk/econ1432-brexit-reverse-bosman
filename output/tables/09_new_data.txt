@@ -1,0 +1,151 @@
+Non-EU signings with a matched FIFA rank: 1 
+
+Non-EU signings by FIFA band of nationality (England vs other big-5, pre vs post):
+Key: <band>
+          band England_FALSE England_TRUE Other_FALSE Other_TRUE
+        <char>         <int>        <int>       <int>      <int>
+1: noneu_31_50            32           45         231        171
+2: noneu_out50            39           35         161        178
+3: noneu_top30            78          115         444        358
+
+== (A) PPML triple difference by FIFA band of the player's nationality (domestic = base)
+                             Estimate Std. Error    z value   Pr(>|z|)
+band::eu:eng_post          -0.3704926  0.2036745 -1.8190430 0.06890487
+band::noneu_31_50:eng_post  0.5329813  0.4966671  1.0731158 0.28321916
+band::noneu_out50:eng_post -0.3494038  0.3615668 -0.9663604 0.33386386
+band::noneu_top30:eng_post  0.4148455  0.2599487  1.5958743 0.11051686
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+Implied % changes: band::eu:eng_post -31 | band::noneu_31_50:eng_post 70 | band::noneu_out50:eng_post -29 | band::noneu_top30:eng_post 51 
+
+== (B) English clubs vs Spanish/German/Italian/French clubs in the Champions League
+       period games pts_per_game gd_per_game
+       <char> <int>        <num>       <num>
+1: 2021/22 on   147         1.73        0.47
+2: to 2020/21   184         1.41        0.10
+    season games   ppg
+     <int> <int> <num>
+ 1:   2012    14  1.00
+ 2:   2013    24  1.54
+ 3:   2014    16  1.19
+ 4:   2015    18  1.28
+ 5:   2016    18  0.94
+ 6:   2017    21  1.38
+ 7:   2018    28  1.54
+ 8:   2019    19  0.95
+ 9:   2020    26  2.31
+10:   2021    29  1.97
+11:   2022    27  1.78
+12:   2023    18  1.22
+13:   2024    30  1.80
+14:   2025    43  1.70
+  id lhs coefficient   Estimate Std. Error   t value     Pr(>|t|)
+1  1 pts        post  0.3221417  0.1452020  2.218576 0.0272083263
+2  1 pts        home  0.4896565  0.1444056  3.390843 0.0007829879
+3  1 pts          ko -0.5925361  0.1553142 -3.815080 0.0001630207
+4  2  gd        post  0.3792324  0.2052151  1.847975 0.0655171702
+5  2  gd        home  0.7977993  0.2065030  3.863379 0.0001350694
+6  2  gd          ko -0.8224736  0.2256521 -3.644875 0.0003114980
+Benchmark: points per game of each continental league against the other three, pre vs post
+Key: <lg>
+       lg FALSE  TRUE
+   <char> <num> <num>
+1:    ES1  1.69  1.53
+2:    FR1  1.03  1.54
+3:    IT1  1.19  1.16
+4:     L1  1.38  1.35
+
+== (C) ONS: immigration to the UK by nationality (thousands) and EU+ share of non-British immigration
+           period    eu noneu eu_share
+           <char> <num> <num>    <num>
+ 1:     YE Jun 12   327   238    0.579
+ 2:     YE Sep 12   322   232    0.581
+ 3:     YE Dec 12   334   230    0.592
+ 4:     YE Mar 13   350   224    0.610
+ 5:     YE Jun 13   373   222    0.627
+ 6:     YE Sep 13   410   233    0.638
+ 7:     YE Dec 13   402   234    0.632
+ 8:     YE Mar 14   414   236    0.637
+ 9:     YE Jun 14   420   236    0.640
+10:     YE Sep 14   441   239    0.649
+11:     YE Dec 14   457   241    0.655
+12:     YE Mar 15   457   240    0.656
+13:     YE Jun 15   454   241    0.653
+14:     YE Sep 15   453   240    0.654
+15:     YE Dec 15   481   238    0.669
+16:     YE Mar 16   490   235    0.676
+17:     YE Jun 16   521   237    0.687
+18:     YE Sep 16   496   238    0.676
+19:     YE Dec 16   465   237    0.662
+20:     YE Mar 17   447   239    0.652
+21:     YE Jun 17   399   241    0.623
+22:     YE Sep 17   425   251    0.629
+23:     YE Dec 17   411   257    0.615
+24:     YE Mar 18   399   261    0.605
+25:     YE Jun 18   407   269    0.602
+26:     YE Sep 18   397   284    0.583
+27:     YE Dec 18   421   330    0.561
+28:     YE Mar 19   429   346    0.554
+29:     YE Jun 19   413   347    0.543
+30:     YE Sep 19   376   351    0.517
+31:     YE Dec 19   349   368    0.487
+32:     YE Mar 20   347   388    0.472
+33:     YE Jun 20   333   331    0.502
+34:     YE Sep 20   293   260    0.530
+35:     YE Dec 20   316   294    0.518
+36:     YE Mar 21   287   297    0.491
+37:     YE Jun 21   280   363    0.435
+38:     YE Sep 21   236   531    0.308
+39:     YE Dec 21   173   610    0.221
+40:     YE Mar 22   184   719    0.204
+41:     YE Jun 22   157   838    0.158
+42:     YE Sep 22   150   999    0.131
+43:     YE Dec 22   141  1091    0.114
+44:     YE Mar 23   133  1170    0.102
+45:     YE Jun 23   124  1182    0.095
+46:     YE Sep 23   112  1193    0.086
+47:     YE Dec 23   103  1188    0.080
+48:     YE Mar 24    99  1115    0.082
+49:     YE Jun 24    94  1063    0.081
+50:   YE Sep 24 R    94   924    0.092
+51:   YE Dec 24 R    91   780    0.104
+52: YE Mar 25 P R    91   718    0.112
+53: YE Jun 25 P R    84   677    0.110
+54:   YE Sep 25 P    83   659    0.112
+55:   YE Dec 25 P    76   627    0.108
+           period    eu noneu eu_share
+           <char> <num> <num>    <num>
+
+== (D) Signings by capped status before the move (England vs other big-5, pre vs post)
+Key: <cgrp>
+             cgrp England_FALSE England_TRUE Other_FALSE Other_TRUE
+           <char>         <int>        <int>       <int>      <int>
+1:       domestic           333          247        2630       1748
+2:      eu_capped           325          223         762        708
+3:    eu_uncapped           217          196         867        799
+4:   noneu_capped            87          115         364        346
+5: noneu_uncapped            62           80         472        361
+                                Estimate Std. Error    z value   Pr(>|z|)
+cgrp::eu_capped:eng_post      -0.5332896  0.2419655 -2.2039900 0.02752504
+cgrp::eu_uncapped:eng_post    -0.1898113  0.2582629 -0.7349540 0.46236748
+cgrp::noneu_capped:eng_post    0.1419363  0.2855622  0.4970416 0.61915968
+cgrp::noneu_uncapped:eng_post  0.3897056  0.3042610  1.2808269 0.20025449
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+Implied % changes: eu_capped:eng_post -41 | eu_uncapped:eng_post -17 | noneu_capped:eng_post 15 | noneu_uncapped:eng_post 48 
+
+== (E) EU signings by FIFA rank of their best EU nationality; matched share: 0.996 
+Key: <egrp>
+            egrp England_FALSE England_TRUE Other_FALSE Other_TRUE
+          <char>         <int>        <int>       <int>      <int>
+1:      domestic           333          247        2630       1748
+2: eu_rank16plus           160           84         620        456
+3:      eu_top15           382          335        1007       1038
+4:         noneu           149          195         836        707
+                               Estimate Std. Error   z value   Pr(>|z|)
+egrp::eu_rank16plus:eng_post -0.4537166  0.2478256 -1.830790 0.06713192
+egrp::eu_top15:eng_post      -0.3829282  0.2182712 -1.754368 0.07936741
+egrp::noneu:eng_post          0.2785987  0.2546884  1.093881 0.27400723
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+Implied % changes: eu_rank16plus:eng_post -36 | eu_top15:eng_post -32 | noneu:eng_post 32 

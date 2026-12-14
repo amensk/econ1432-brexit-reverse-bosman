@@ -1,0 +1,107 @@
+player-seasons in covered leagues: 111991  zero-minute share: 0.193 
+
+Variance within player (season to season): 0.0605 | between players: 0.0320 | k = 1.89
+Weight on own record: 1 season 0.35, 2 seasons 0.51, 3 seasons 0.61
+Correlation of playing-time share in consecutive seasons (players who played): 0.48
+
+Coverage among big-5 signings: has pre1 0.69 | has 3-season record 0.47 | hot defined 0.61 
+
+== Regression to the mean: change after the move on the pre-move 'hot season'
+          Estimate Std. Error   t value     Pr(>|t|)
+hot     -0.5613486 0.01393740 -40.27642 2.829113e-87
+pre_avg -0.7065089 0.01667759 -42.36276 1.412376e-90
+attr(,"vcov_type")
+[1] "Clustered (to_team_id)"
+
+== DDD on records and outcomes (all ages)
+                         ddd("pre_eb")   ddd("pre1")    ddd("hot")
+                           record (EB)   last season    hot season
+Dependent Var.:                 pre_eb          pre1           hot
+                                                                  
+eng_post x group = eu    0.005 (0.020) 0.037 (0.036) 0.045 (0.038)
+eng_post x group = noneu 0.033 (0.027) 0.065 (0.050) 0.040 (0.050)
+Fixed-Effects:           ------------- ------------- -------------
+to_comp-season                     Yes           Yes           Yes
+group-season                       Yes           Yes           Yes
+to_comp-group                      Yes           Yes           Yes
+to_team_id                         Yes           Yes           Yes
+________________________ _____________ _____________ _____________
+S.E.: Clustered          by: to_team.. by: to_team.. by: to_team..
+Observations                     8,511         7,603         6,622
+
+                             ddd("n_pre")  ddd("post1_de..      ddd("drop1")
+                         seasons observed realised at club change after move
+Dependent Var.:                     n_pre       post1_dest             drop1
+                                                                            
+eng_post x group = eu     -0.322* (0.134)    0.004 (0.040)    -0.017 (0.057)
+eng_post x group = noneu  -0.524* (0.225)  -0.091. (0.050)    -0.086 (0.065)
+Fixed-Effects:            ---------------  ---------------    --------------
+to_comp-season                        Yes              Yes               Yes
+group-season                          Yes              Yes               Yes
+to_comp-group                         Yes              Yes               Yes
+to_team_id                            Yes              Yes               Yes
+________________________  _______________  _______________    ______________
+S.E.: Clustered            by: to_team_id   by: to_team_id    by: to_team_id
+Observations                       10,942           10,942             7,226
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== Same, players aged 25+ at signing
+                         ddd("pre_eb.. ddd("pre1",.. ddd("hot", o..
+                           record (EB)   last season     hot season
+Dependent Var.:                 pre_eb          pre1            hot
+                                                                   
+eng_post x group = eu    0.032 (0.022) 0.031 (0.050) -0.017 (0.054)
+eng_post x group = noneu 0.026 (0.036) 0.018 (0.066) -0.019 (0.065)
+Fixed-Effects:           ------------- ------------- --------------
+to_comp-season                     Yes           Yes            Yes
+group-season                       Yes           Yes            Yes
+to_comp-group                      Yes           Yes            Yes
+to_team_id                         Yes           Yes            Yes
+________________________ _____________ _____________ ______________
+S.E.: Clustered          by: to_team.. by: to_team.. by: to_team_id
+Observations                     4,581         4,172          3,946
+
+                           ddd("post1_d..   ddd("lmv", o..
+                         realised at club log market value
+Dependent Var.:                post1_dest              lmv
+                                                          
+eng_post x group = eu      -0.006 (0.060)    0.135 (0.166)
+eng_post x group = noneu   -0.097 (0.081)   -0.283 (0.201)
+Fixed-Effects:             --------------   --------------
+to_comp-season                        Yes              Yes
+group-season                          Yes              Yes
+to_comp-group                         Yes              Yes
+to_team_id                            Yes              Yes
+________________________   ______________   ______________
+S.E.: Clustered            by: to_team_id   by: to_team_id
+Observations                        5,132            5,124
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== Price holding the record fixed (quality-adjusted price), all ages
+                         Estimate Std. Error    t value   Pr(>|t|)
+group::eu:eng_post     0.21294937  0.1014754  2.0985314 0.03738099
+group::noneu:eng_post -0.04290297  0.1603369 -0.2675802 0.78935668
+
+== H3: domestic share of league minutes (club-season), England vs other big-5
+Key: <league>
+        league     0     1
+        <char> <num> <num>
+1:     England 0.423 0.386
+2: Other big-5 0.581 0.517
+                         m_h3    m_h3_nobig
+                    all clubs      no big-7
+Dependent Var.:     dom_share     dom_share
+                                           
+eng x post      0.045 (0.031) 0.011 (0.030)
+Fixed-Effects:  ------------- -------------
+club_id                   Yes           Yes
+season                    Yes           Yes
+_______________ _____________ _____________
+S.E.: Clustered   by: club_id   by: club_id
+Observations            1,049           973
+R2                    0.75400       0.73810
+Within R2             0.00712       0.00028
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

@@ -1,0 +1,81 @@
+== How EU signings to England were made, 2021/22-2024/25 vs 2014/15-2019/20
+    post     n  loan  free  paid
+   <int> <int> <num> <num> <num>
+1:     0   542  0.20  0.15  0.65
+2:     1   419  0.21  0.08  0.71
+
+== Quality-adjusted price, DDD (domestic base): market value vs negotiated fee
+                           m("lmv", t5)   m("lmv", t5[.. m("lfee", t5..
+                             value, all value, paid only fee, paid only
+Dependent Var.:                     lmv              lmv           lfee
+                                                                       
+eng_post x group = eu    0.213* (0.101)    0.129 (0.120)  0.081 (0.146)
+eng_post x group = noneu -0.043 (0.160)   -0.115 (0.171) -0.041 (0.153)
+Fixed-Effects:           --------------   -------------- --------------
+to_comp-season                      Yes              Yes            Yes
+group-season                        Yes              Yes            Yes
+to_comp-group                       Yes              Yes            Yes
+to_team_id                          Yes              Yes            Yes
+main_position                       Yes              Yes            Yes
+________________________ ______________   ______________ ______________
+S.E.: Clustered          by: to_team_id   by: to_team_id by: to_team_id
+Observations                      7,569            3,644          3,655
+
+                         m("gap", t5[..
+                            fee - value
+Dependent Var.:                     gap
+                                       
+eng_post x group = eu    -0.021 (0.102)
+eng_post x group = noneu  0.118 (0.114)
+Fixed-Effects:           --------------
+to_comp-season                      Yes
+group-season                        Yes
+to_comp-group                       Yes
+to_team_id                          Yes
+main_position                       Yes
+________________________ ______________
+S.E.: Clustered          by: to_team_id
+Observations                      3,644
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== Probability that a signing involves a fee (permanent transfer with fee > 0), DDD
+                         feols(paid ~..
+Dependent Var.:                    paid
+                                       
+eng_post x group = eu    0.110* (0.049)
+eng_post x group = noneu 0.123. (0.062)
+Fixed-Effects:           --------------
+to_comp-season                      Yes
+group-season                        Yes
+to_comp-group                       Yes
+to_team_id                          Yes
+________________________ ______________
+S.E.: Clustered          by: to_team_id
+Observations                     10,942
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== Rent on paid fees only, EU signings to England 2021/22-2024/25
+all EU signings: 322; total market value EUR 1487 m/season
+paid transfers: 216; total fees EUR 1256 m/season
+premium 0.081 on paid fees -> EUR 97 m per season
+premium 0.213 on paid fees -> EUR 241 m per season
+premium 0.166 on paid fees -> EUR 192 m per season
+
+== Dual nationals vs pure non-EU, England x post (record held fixed): value vs fee
+                    dq("lmv", fn)   dq("lmv", fn.. dq("lfee", f..
+                       value, all value, paid only fee, paid only
+Dependent Var.:               lmv              lmv           lfee
+                                                                 
+is_dual            -0.052 (0.036)   -0.045 (0.049) -0.073 (0.045)
+is_dual x eng_post 0.214* (0.096)   0.251* (0.114)  0.132 (0.097)
+Fixed-Effects:     --------------   -------------- --------------
+to_team_id                    Yes              Yes            Yes
+season                        Yes              Yes            Yes
+main_position                 Yes              Yes            Yes
+__________________ ______________   ______________ ______________
+S.E.: Clustered    by: to_team_id   by: to_team_id by: to_team_id
+Observations                2,458            1,284          1,287
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

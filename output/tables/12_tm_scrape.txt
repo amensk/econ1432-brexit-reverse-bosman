@@ -1,0 +1,299 @@
+Scraped arrivals (excl. loan returns) by league:
+    league     N
+    <char> <int>
+ 1:    GB4  5690
+ 2:    GB3  5250
+ 3:    GB2  5024
+ 4:    IT1  4894
+ 5:    PO1  4129
+ 6:    FR3  3467
+ 7:    SA1  3371
+ 8:    BE1  3305
+ 9:     L3  3228
+10:    NL1  3088
+11:    ES1  3030
+12:    FR1  2844
+13:   UAE1  2822
+14:    GB1  2715
+15:     L1  2461
+16:    SC1  2441
+17:   IND1  2175
+18:    QSL  2160
+
+Validation, club x season x group counts 2014-2024: corr = 0.972, totals salimt 11377 vs scrape 11694
+
+== Headline on the independent scrape: EU share of foreign arrivals, LPM, club + season FE
+                                r1               r2                       r3
+                2014-24 (as paper)       2014-26/27 2014-22 (pre-Saudi boom)
+Dependent Var.:              is_eu            is_eu                    is_eu
+                                                                            
+eng_post         -0.160*** (0.038) -0.110** (0.034)         -0.141** (0.042)
+Fixed-Effects:   ----------------- ----------------         ----------------
+club_id                        Yes              Yes                      Yes
+season                         Yes              Yes                      Yes
+_______________  _________________ ________________         ________________
+S.E.: Clustered        by: club_id      by: club_id              by: club_id
+Observations                 5,784            7,002                    4,573
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Event study (England x season, ref 2019/20), 2014-2026:
+    season    est    se
+     <int>  <num> <num>
+ 1:   2014 -0.026 0.072
+ 2:   2015 -0.060 0.093
+ 3:   2016 -0.121 0.067
+ 4:   2017 -0.076 0.070
+ 5:   2018 -0.138 0.079
+ 6:   2021 -0.205 0.072
+ 7:   2022 -0.217 0.075
+ 8:   2023 -0.194 0.081
+ 9:   2024 -0.256 0.077
+10:   2025 -0.109 0.068
+11:   2026 -0.119 0.072
+
+== Non-EU arrivals aged 23 or under (share of non-EU arrivals), England vs other big-5
+Key: <season>
+    season u23_England u23_Other n_England n_Other
+     <int>       <num>     <num>     <int>   <int>
+ 1:   2014       0.280     0.479        25     163
+ 2:   2015       0.500     0.494        34     172
+ 3:   2016       0.412     0.493        34     148
+ 4:   2017       0.360     0.510        25     147
+ 5:   2018       0.469     0.507        32     148
+ 6:   2019       0.562     0.485        16     167
+ 7:   2021       0.562     0.542        32     155
+ 8:   2022       0.562     0.421        48     145
+ 9:   2023       0.561     0.550        41     160
+10:   2024       0.681     0.523        47     149
+11:   2025       0.583     0.557        36     185
+12:   2026       0.575     0.525        40     122
+U23 share DiD by regime (ref = pre), club + season FE:
+                     Estimate Std. Error  t value    Pr(>|t|)
+period::esc:eng     0.2051759 0.07012303 2.925942 0.003943863
+period::esc_u23:eng 0.1984732 0.10555287 1.880320 0.061916693
+period::gbe:eng     0.1926059 0.09292715 2.072655 0.039838937
+attr(,"vcov_type")
+[1] "Clustered (club_id)"
+
+Foreign arrivals in the Gulf and Indian leagues by season
+Key: <league, season>
+    league season foreign_in all_in foreign_mv_m foreign_from_big5 foreign_eu
+    <char>  <int>      <int>  <int>        <num>             <int>      <int>
+ 1:   IND1   2014        107    226           37                23         72
+ 2:   IND1   2015         94    212           37                27         51
+ 3:   IND1   2017         94    246           31                20         56
+ 4:   IND1   2018         62    170           22                13         34
+ 5:   IND1   2019         55    144           20                 7         34
+ 6:   IND1   2020         74    224           29                15         37
+ 7:   IND1   2021         56    156           17                 6         30
+ 8:   IND1   2022         59    150           18                12         31
+ 9:   IND1   2023         67    174           22                 6         37
+10:   IND1   2024         55    159           19                 3         31
+11:   IND1   2025         56    156           10                 9         33
+12:   IND1   2026         60    158           14                 7         28
+13:    QSL   2012         58    130           77                11         19
+14:    QSL   2013         47    116           73                 3         12
+15:    QSL   2014         60    135           89                 8         17
+16:    QSL   2015         62    165           59                 8         15
+17:    QSL   2016         61    159           44                 3         14
+18:    QSL   2017         66    197           40                 5         17
+19:    QSL   2018         65    154           78                 5         18
+20:    QSL   2019         60    150          125                16         29
+21:    QSL   2020         49    125           45                 1          6
+22:    QSL   2021         51    121          107                 8         15
+23:    QSL   2022         58    115           75                10         24
+24:    QSL   2023         88    163          240                21         41
+25:    QSL   2024         72    145          208                 7         40
+26:    QSL   2025        100    177          224                21         52
+27:    QSL   2026         58    108           81                 4         34
+28:    SA1   2012         53    154           48                 1         13
+29:    SA1   2013         68    189           43                 2         10
+30:    SA1   2014         74    206           56                 5         12
+31:    SA1   2015         74    204           50                 9         16
+32:    SA1   2016         73    206           43                 3         20
+33:    SA1   2017        109    231           76                 4         16
+34:    SA1   2018        137    273          232                11         40
+35:    SA1   2019        105    287          140                12         35
+36:    SA1   2020         67    219          147                11         35
+37:    SA1   2021         90    216          202                12         35
+38:    SA1   2022         83    179          153                 8         43
+39:    SA1   2023        114    263         1039                45         59
+40:    SA1   2024        127    258          637                41         64
+41:    SA1   2025        136    276          634                44         78
+42:    SA1   2026        104    210          558                29         51
+43:   UAE1   2012         68    184           68                10         13
+44:   UAE1   2013         65    170           92                11         14
+45:   UAE1   2014         49    138           89                 6         20
+46:   UAE1   2015         55    147          120                 7         13
+47:   UAE1   2016         62    170           61                 2         21
+48:   UAE1   2017         43    156           49                 2          4
+49:   UAE1   2018         77    188           80                 4         23
+50:   UAE1   2019        103    230           89                 9         30
+51:   UAE1   2020         88    214           74                 5         29
+52:   UAE1   2021         89    211           86                 7         16
+53:   UAE1   2022        105    207          150                 7         32
+54:   UAE1   2023        111    216          120                 8         31
+55:   UAE1   2024        126    210          136                12         41
+56:   UAE1   2025        132    215          155                 8         36
+57:   UAE1   2026        114    166          161                14         33
+    league season foreign_in all_in foreign_mv_m foreign_from_big5 foreign_eu
+    <char>  <int>      <int>  <int>        <num>             <int>      <int>
+    med_age_foreign clubs foreign_per_club
+              <num> <int>            <num>
+ 1:            30.0     8             13.4
+ 2:            31.0     8             11.8
+ 3:            30.0    10              9.4
+ 4:            29.5    10              6.2
+ 5:            31.0    10              5.5
+ 6:            31.0    11              6.7
+ 7:            30.0    11              5.1
+ 8:            31.0    11              5.4
+ 9:            31.0    12              5.6
+10:            31.0    13              4.2
+11:            29.5    14              4.0
+12:            30.0    13              4.6
+13:            28.0    12              4.8
+14:            28.0    14              3.4
+15:            28.0    14              4.3
+16:            28.0    14              4.4
+17:            28.0    14              4.4
+18:            28.0    12              5.5
+19:            28.0    12              5.4
+20:            30.0    12              5.0
+21:            29.0    12              4.1
+22:            27.0    12              4.2
+23:            29.0    12              4.8
+24:            28.0    12              7.3
+25:            28.0    12              6.0
+26:            27.5    12              8.3
+27:            27.0    12              4.8
+28:            28.0    14              3.8
+29:            26.0    14              4.9
+30:            27.0    14              5.3
+31:            27.0    14              5.3
+32:            27.0    14              5.2
+33:            27.0    14              7.8
+34:            28.0    16              8.6
+35:            28.0    16              6.6
+36:            28.0    16              4.2
+37:            29.0    16              5.6
+38:            29.0    16              5.2
+39:            29.0    18              6.3
+40:            27.0    18              7.1
+41:            26.5    18              7.6
+42:            27.5    18              5.8
+43:            27.5    14              4.9
+44:            27.0    14              4.6
+45:            27.0    14              3.5
+46:            28.0    14              3.9
+47:            28.0    14              4.4
+48:            27.0    12              3.6
+49:            27.0    14              5.5
+50:            26.0    14              7.4
+51:            26.0    14              6.3
+52:            25.0    14              6.4
+53:            27.0    14              7.5
+54:            27.0    14              7.9
+55:            23.0    14              9.0
+56:            23.0    14              9.4
+57:            23.0    14              8.1
+    med_age_foreign clubs foreign_per_club
+              <num> <int>            <num>
+
+Departures from big-5 clubs to Saudi/UAE/Qatar clubs, by season and selling league
+Key: <season>
+    season   ES1   FR1   GB1   IT1    L1
+     <int> <int> <int> <int> <int> <int>
+ 1:   2014     2     3     5     4     1
+ 2:   2015     5     5     1     4     1
+ 3:   2016     1     3     0     2     0
+ 4:   2017     2     1     2     0     0
+ 5:   2018     4     4     3     1     1
+ 6:   2019     5     8     2     3     1
+ 7:   2020     5     4     1     3     0
+ 8:   2021     4     2     6     4     4
+ 9:   2022     5     6     4     2     1
+10:   2023    10    18    16     8     4
+11:   2024     9     7    11    10     4
+12:   2025     7    22     8     9     5
+13:   2026     5    10     5     6     4
+Of which aged 25+ with an EU passport (the group England stopped buying):
+Key: <season>
+    season   ES1   FR1   GB1   IT1    L1
+     <int> <int> <int> <int> <int> <int>
+ 1:   2014     2     1     5     1     0
+ 2:   2015     4     5     0     1     0
+ 3:   2016     1     2     0     2     0
+ 4:   2017     1     1     0     0     0
+ 5:   2018     4     2     2     1     1
+ 6:   2019     5     4     2     1     0
+ 7:   2020     3     4     0     2     0
+ 8:   2021     2     0     4     4     3
+ 9:   2022     5     5     2     2     1
+10:   2023     7    14     9     4     1
+11:   2024     5     5     7     6     2
+12:   2025     7    12     5     8     3
+13:   2026     2     7     2     4     3
+Departures to the Gulf per club, 2014-22 vs 2023-26:
+Key: <league>
+   league 2014-22 2023-26
+   <char>   <num>   <num>
+1:    ES1    0.18    0.39
+2:    FR1    0.20    0.79
+3:    GB1    0.13    0.50
+4:    IT1    0.13    0.41
+5:     L1    0.06    0.24
+
+== PPML on club-season counts of EU arrivals aged 25+, England x post, by sample window
+                                 model 1          model 2          model 3
+                              to 2022/23       to 2024/25       to 2026/27
+Dependent Var.:                        N                N                N
+                                                                          
+eng_post x group = eu    -0.822* (0.322) -0.832** (0.303) -0.816** (0.257)
+eng_post x group = noneu -0.655. (0.360)   -0.494 (0.347)  -0.592. (0.306)
+Fixed-Effects:           --------------- ---------------- ----------------
+club_id-group                        Yes              Yes              Yes
+season-group                         Yes              Yes              Yes
+club_id-season                       Yes              Yes              Yes
+________________________ _______________ ________________ ________________
+S.E.: Clustered              by: club_id      by: club_id      by: club_id
+Observations                       2,155            2,710            3,245
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== Third and fourth tiers: EU share of foreign arrivals, England (GB3, GB4) vs L3 and FR3
+Key: <eng>
+      eng eu_sh_FALSE eu_sh_TRUE n_FALSE n_TRUE
+   <lgcl>       <num>      <num>   <int>  <int>
+1:  FALSE       0.522      0.562     368    386
+2:   TRUE       0.901      0.754     483    333
+                feols(is_eu ~ .. feols(is_eu ~..
+                      2014-26/27      2014-24/25
+Dependent Var.:            is_eu           is_eu
+                                                
+eng_post        -0.159** (0.057) -0.118. (0.064)
+Fixed-Effects:  ---------------- ---------------
+club_id                      Yes             Yes
+season                       Yes             Yes
+_______________ ________________ _______________
+S.E.: Clustered      by: club_id     by: club_id
+Observations               1,559           1,304
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Foreign arrivals per club-season by group, English third/fourth tiers:
+Key: <season>
+    season eu_per_club noneu_per_club
+     <int>       <num>          <num>
+ 1:   2014        1.71           0.29
+ 2:   2015        1.62           0.15
+ 3:   2016        1.67           0.10
+ 4:   2017        1.81           0.12
+ 5:   2018        1.15           0.17
+ 6:   2019        1.13           0.17
+ 7:   2021        1.19           0.10
+ 8:   2022        0.90           0.17
+ 9:   2023        0.75           0.29
+10:   2024        0.83           0.42
+11:   2025        1.00           0.40
+12:   2026        0.56           0.33

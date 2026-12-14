@@ -1,0 +1,60 @@
+Top-12 associations by 2009-19 mean: Spain, England, Germany, Italy, France, Portugal, Ukraine, Netherlands, Belgium, Turkey, Austria, Switzerland 
+
+England vs ES/DE/IT/FR: season points and within-season rank
+Key: <season>
+    season England France Germany Italy Spain
+     <int>   <num>  <num>   <num> <num> <num>
+ 1:   2009    17.9  15.00   18.08  15.4  17.9
+ 2:   2010    18.4  10.75   15.67  11.6  18.2
+ 3:   2011    15.2  10.50   15.25  11.4  20.9
+ 4:   2012    16.4  11.75   17.93  14.4  17.7
+ 5:   2013    16.8   8.50   14.71  14.2  23.0
+ 6:   2014    13.6  10.92   15.86  19.0  20.2
+ 7:   2015    14.2  11.08   16.43  11.5  23.9
+ 8:   2016    14.9  14.42   14.57  14.2  20.1
+ 9:   2017    20.1  11.50    9.86  17.3  19.7
+10:   2018    22.6  10.58   15.21  12.6  19.6
+11:   2019    18.6  11.67   18.71  14.9  18.9
+12:   2020    24.4   7.92   15.21  16.3  19.5
+13:   2021    21.0  18.42   16.21  15.7  18.4
+14:   2022    23.0  12.58   17.12  22.4  16.6
+15:   2023    17.4  16.25   19.36  21.0  16.1
+16:   2024    29.5  17.93   18.42  21.9  23.9
+17:   2025    28.7  18.32   21.79  19.0  22.1
+
+England's rank among the top 12, by season:
+ [1] "2009:2" "2010:2" "2011:2" "2012:3" "2013:2" "2014:4" "2015:3" "2016:2"
+ [9] "2017:1" "2018:1" "2019:3" "2020:1" "2021:1" "2022:1" "2023:3" "2024:1"
+[17] "2025:1"
+
+== DiD on share of top-12 season points (country + season FE), 2009/10-2025/26 excl. 2020/21
+                             m1              m2
+                      vs top 12        vs big 5
+Dependent Var.:           share           share
+                                               
+eng x post      0.0112 (0.0108) 0.0158 (0.0119)
+Fixed-Effects:  --------------- ---------------
+country                     Yes             Yes
+season                      Yes             Yes
+_______________ _______________ _______________
+S.E. type       Heteroske.-rob. Heteroske.-rob.
+Observations                192              80
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Permutation (each of the 12 associations as the placebo 'treated' unit), rank of England's DiD:
+Netherlands     Belgium      France       Italy      Turkey     England 
+     0.0244      0.0179      0.0134      0.0121      0.0120      0.0112 
+   Portugal Switzerland     Austria     Germany     Ukraine       Spain 
+     0.0030     -0.0049     -0.0072     -0.0086     -0.0322     -0.0411 
+England ranks 6 of 12 (one-sided p = 0.500)
+
+Mean share of top-12 points, pre (2014-19) vs post (2021-25):
+Key: <country>
+   country     0     1
+    <char> <num> <num>
+1: England 0.134 0.141
+2:  France 0.090 0.099
+3: Germany 0.116 0.111
+4:   Italy 0.115 0.119
+5:   Spain 0.157 0.115

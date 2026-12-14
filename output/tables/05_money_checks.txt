@@ -1,0 +1,145 @@
+== (a) EU share of foreign signings: England minus other big-5, re-based to pre-2020 mean
+    season     est    se
+     <int>   <num> <num>
+ 1:   2014  0.0297 0.055
+ 2:   2015  0.0036 0.063
+ 3:   2016 -0.0375 0.052
+ 4:   2017 -0.0048 0.040
+ 5:   2018 -0.0510 0.051
+ 6:   2019  0.0601 0.053
+ 7:   2021 -0.1707 0.053
+ 8:   2022 -0.1428 0.047
+ 9:   2023 -0.1371 0.064
+10:   2024 -0.1957 0.057
+11:   2025 -0.0651 0.051
+
+Raw EU share of foreign signings:
+Key: <season>
+    season     0     1
+     <int> <num> <num>
+ 1:   2014  0.65  0.78
+ 2:   2015  0.65  0.78
+ 3:   2016  0.67  0.76
+ 4:   2017  0.67  0.82
+ 5:   2018  0.67  0.75
+ 6:   2019  0.65  0.83
+ 7:   2021  0.65  0.63
+ 8:   2022  0.69  0.69
+ 9:   2023  0.66  0.67
+10:   2024  0.70  0.62
+11:   2025  0.70  0.78
+
+== (b) Composition shift: robustness
+                               r1                r2                r3
+                             main          no big-7    permanent only
+Dependent Var.:             is_eu             is_eu             is_eu
+                                                                     
+eng_post        -0.141*** (0.038) -0.197*** (0.048) -0.137*** (0.040)
+age                                                                  
+I(I(age^2))                                                          
+Fixed-Effects:  ----------------- ----------------- -----------------
+to_team_id                    Yes               Yes               Yes
+season                        Yes               Yes               Yes
+main_position                  No                No                No
+sell_band                      No                No                No
+_______________ _________________ _________________ _________________
+S.E.: Clustered    by: to_team_id    by: to_team_id    by: to_team_id
+Observations                5,984             5,588             4,311
+
+                               r4                r5
+                       COVID kept      Croatia flag
+Dependent Var.:             is_eu             is_eu
+                                                   
+eng_post        -0.149*** (0.036) -0.139*** (0.038)
+age                                                
+I(I(age^2))                                        
+Fixed-Effects:  ----------------- -----------------
+to_team_id                    Yes               Yes
+season                        Yes               Yes
+main_position                  No                No
+sell_band                      No                No
+_______________ _________________ _________________
+S.E.: Clustered    by: to_team_id    by: to_team_id
+Observations                6,418             5,978
+
+                                           r6
+                + age, position, selling band
+Dependent Var.:                         is_eu
+                                             
+eng_post                    -0.134*** (0.037)
+age                            -0.006 (0.015)
+I(I(age^2))                   0.0002 (0.0003)
+Fixed-Effects:              -----------------
+to_team_id                                Yes
+season                                    Yes
+main_position                             Yes
+sell_band                                 Yes
+_______________             _________________
+S.E.: Clustered                by: to_team_id
+Observations                            5,983
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+== (c) Superstar split: PPML DDD by market-value segment (domestic = base)
+top 10% by value :
+                      Estimate Std. Error
+group::eu:eng_post      -0.735      0.405
+group::noneu:eng_post   -0.938      0.463
+rest :
+                      Estimate Std. Error
+group::eu:eng_post      -0.447      0.231
+group::noneu:eng_post    0.687      0.261
+
+== (d) Promotion test, 2014/15-2019/20, English clubs in PL or Championship
+clubs observed in both divisions: 18 
+                            m_pro           m_pro2
+                    EU share, all EU share, movers
+Dependent Var.:             is_eu            is_eu
+                                                  
+in_pl           -0.130*** (0.033) -0.125** (0.036)
+Fixed-Effects:  ----------------- ----------------
+to_team_id                    Yes              Yes
+season                        Yes              Yes
+_______________ _________________ ________________
+S.E.: Clustered    by: to_team_id   by: to_team_id
+Observations                1,296              584
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+PPML DDD: effect of being in the PL on group counts (domestic = base)
+                   Estimate Std. Error
+group::eu:in_pl       1.172      0.223
+group::noneu:in_pl    2.227      0.347
+
+== (e) Championship vs Segunda, Serie B, 2. Bundesliga, Ligue 2
+                      Estimate Std. Error
+group::eu:gb2_post      -0.269      0.159
+group::noneu:gb2_post    1.168      0.211
+  Estimate Std. Error 
+    -0.199      0.037 
+
+== (f) Scotland vs other small leagues: EU share of foreign signings
+  Estimate Std. Error 
+    -0.284      0.060 
+
+== (g) Placebo leagues: each pool league treated as if it were England
+    league  eu_share  ddd_eu ddd_noneu
+    <char>     <num>   <num>     <num>
+ 1:    DK1 -0.157405 -0.0726    0.5778
+ 2:    GB1 -0.148033 -0.4376    0.2755
+ 3:    PL1 -0.099948  0.0709    0.5965
+ 4:    FR1 -0.076957  0.1770    0.5450
+ 5:    TS1 -0.059997 -0.1369    0.0913
+ 6:    GR1 -0.033467  0.2433    0.3765
+ 7:    TR1 -0.017085 -0.1778   -0.0990
+ 8:    KR1 -0.004145 -0.3361   -0.3136
+ 9:    IT1 -0.000686  0.1616    0.1346
+10:    BE1  0.004137  0.0607    0.0416
+11:    NL1  0.008693 -0.0650   -0.2731
+12:    ES1  0.011108 -0.3610   -0.3386
+13:     L1  0.020983 -0.4007   -0.5560
+14:     C1  0.032770  0.1999    0.0374
+15:    PO1  0.114409  0.3208   -0.1709
+16:     A1  0.120192  0.4574   -0.0868
+
+Rank-based p-values (share of leagues with an estimate at least as low as England's):
+  EU share: 0.12 | DDD EU: 0.06 | DDD non-EU (as high): 0.31
